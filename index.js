@@ -7,7 +7,7 @@ app.use(express.json());
 
 // Azure Web App le pasa el puerto por variable de entorno; usamos 8080 por defecto
 const PORT = process.env.PORT || 8080;
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 
 let productos = [
   { id: 1, nombre: 'Laptop', precio: 15999 },
@@ -53,14 +53,11 @@ app.post('/api/productos', (req, res) => {
   res.status(201).json(nuevo);
 });
 
-// ===================== CAMBIO PARA LA DEMO (paso 7) =====================
-// 1) Cambia arriba: const VERSION = '2.0.0';
-// 2) Descomenta este endpoint:
-//
-// app.get('/api/saludo', (req, res) => {
-//   res.json({ saludo: '¡Hola desde Azure! Despliegue automático con GitHub Actions', version: VERSION });
-// });
-// ========================================================================
+
+app.get('/api/saludo', (req, res) => {
+ res.json({ saludo: '¡Hola desde Azure! Despliegue automático con GitHub Actions', version: VERSION });
+});
+
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`API v${VERSION} escuchando en el puerto ${PORT}`);
